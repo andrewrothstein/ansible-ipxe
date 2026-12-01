@@ -58,6 +58,7 @@
   changed_when: false
 
 - name: Make (everything) in {{ ipxe_src_link_dir }}
+  when: ipxe_make_everything | bool
   become: true
   become_user: root
   ansible.builtin.command: make -j 4 -C src everything
